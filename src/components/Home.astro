@@ -5,6 +5,7 @@ import { content } from "../i18n/content";
 import type { Locale } from "../i18n/locales";
 import { tutorIds, tutorImages } from "../data/tutors";
 import { socialLinks } from "../data/social-links";
+import DecorativeIcon from "./DecorativeIcon.astro";
 
 interface Props {
   locale: Locale;
@@ -26,17 +27,19 @@ const copy = content[locale];
           <p class="hero-description">{copy.hero.description}</p>
           <div class="hero-actions">
             <a class="button button-dark" href="https://t.me/asanin93"
-              >{copy.hero.cta}<span aria-hidden="true">↗</span></a
+              >{copy.hero.cta}<DecorativeIcon name="arrow-up-right" /></a
             >
             <a class="text-link" href="#team"
-              >{copy.hero.secondary}<span aria-hidden="true">↓</span></a
+              >{copy.hero.secondary}<DecorativeIcon name="arrow-down" /></a
             >
           </div>
           <ul class="hero-highlights">
             {
               copy.hero.highlights.map((highlight) => (
                 <li>
-                  <span aria-hidden="true">✳</span>
+                  <span>
+                    <DecorativeIcon name="star" />
+                  </span>
                   {highlight}
                 </li>
               ))
@@ -65,7 +68,7 @@ const copy = content[locale];
               >{copy.hero.captionRole}</small
             >
           </div>
-          <span class="hero-flower" aria-hidden="true">✳</span>
+          <span class="hero-flower"><DecorativeIcon name="star" /></span>
         </div>
       </div>
     </section>
@@ -87,7 +90,9 @@ const copy = content[locale];
                 <>
                   <span class="goal-number">
                     {item.number}
-                    <span aria-hidden="true">✳</span>
+                    <span>
+                      <DecorativeIcon name="star" />
+                    </span>
                   </span>
                   <h3>{item.title}</h3>
                   <p>{item.text}</p>
@@ -125,8 +130,8 @@ const copy = content[locale];
                       <p>{item.text}</p>
                     </>
                   </div>
-                  <span class="approach-symbol" aria-hidden="true">
-                    ✳
+                  <span class="approach-symbol">
+                    <DecorativeIcon name="star" />
                   </span>
                 </>
               </article>
@@ -231,8 +236,8 @@ const copy = content[locale];
                     <span class="social-link-name">{name}</span>
                     <span class="social-link-handle">{handle}</span>
                   </span>
-                  <span class="social-link-arrow" aria-hidden="true">
-                    ↗
+                  <span class="social-link-arrow">
+                    <DecorativeIcon name="arrow-up-right" />
                   </span>
                 </a>
               </li>
@@ -273,7 +278,7 @@ const copy = content[locale];
           <h2>{copy.faq.title}</h2>
           <p>{copy.faq.intro}</p>
           <a class="text-link" href={`/${locale}/terms/`}
-            >{copy.faq.termsLink}<span aria-hidden="true">↗</span></a
+            >{copy.faq.termsLink}<DecorativeIcon name="arrow-up-right" /></a
           >
         </div>
         <div class="faq-list">
@@ -300,11 +305,11 @@ const copy = content[locale];
           </p><h2 class="preserve-lines">{copy.contact.title}</h2><p>
             {copy.contact.text}
           </p><a class="button button-light" href="https://t.me/asanin93"
-            >{copy.contact.cta}<span aria-hidden="true">↗</span></a
+            >{copy.contact.cta}<DecorativeIcon name="arrow-up-right" /></a
           ><p class="handle">@asanin93</p>
         </div>
         <div class="contact-graphic" aria-hidden="true">
-          <span>✳</span><p>DO ZOBACZENIA!</p>
+          <span><DecorativeIcon name="star" /></span><p>DO ZOBACZENIA!</p>
         </div>
       </div>
     </section>

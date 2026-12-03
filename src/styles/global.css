@@ -28,6 +28,13 @@ img {
 a {
   color: inherit;
 }
+.decorative-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
 button,
 a,
 summary {
@@ -153,7 +160,7 @@ summary {
   border: 1px solid var(--ink);
   border-radius: 4px;
 }
-.header-contact span {
+.header-contact .decorative-icon {
   margin-left: 0.5rem;
 }
 .hero {
@@ -261,7 +268,7 @@ h1 em {
   font-weight: bold;
   text-decoration: none;
 }
-.text-link span {
+.text-link .decorative-icon {
   margin-left: 0.6rem;
 }
 .hero-highlights {
@@ -801,6 +808,9 @@ details[open] summary span {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+}
+.footer-links .decorative-icon {
+  margin-left: 0.4rem;
 }
 .terms-page {
   padding-block: 4rem 7rem;

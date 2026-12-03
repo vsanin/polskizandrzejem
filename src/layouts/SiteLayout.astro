@@ -2,6 +2,7 @@
 import { content } from "../i18n/content";
 import { locales, localeNames, type Locale } from "../i18n/locales";
 import RootRedirect from "../components/RootRedirect.astro";
+import DecorativeIcon from "../components/DecorativeIcon.astro";
 import "@fontsource-variable/manrope";
 import "../styles/global.css";
 
@@ -146,7 +147,7 @@ const structuredData = Astro.site && {
             }
           </nav>
           <a class="header-contact" href="https://t.me/asanin93"
-            >{copy.nav.contact} <span aria-hidden="true">↗</span></a
+            >{copy.nav.contact} <DecorativeIcon name="arrow-up-right" /></a
           >
         </div>
       </div>
@@ -163,7 +164,9 @@ const structuredData = Astro.site && {
         </div>
         <div class="footer-links">
           <a href={`/${locale}/terms/`}>{copy.footer.terms}</a>
-          <a href="https://t.me/asanin93">Telegram ↗</a>
+          <a href="https://t.me/asanin93"
+            >Telegram <DecorativeIcon name="arrow-up-right" /></a
+          >
           <span>{copy.footer.rights}</span>
           <div class="languages">
             {

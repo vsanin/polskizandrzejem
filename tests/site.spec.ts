@@ -390,6 +390,23 @@ test("social platform names and arrows do not overlap at tablet widths", async (
   }
 });
 
+test("decorative arrows and stars use accessible, font-independent icons", async ({
+  page,
+}) => {
+  await page.goto("/uk/");
+  await expect(page.locator(".hero-highlights .decorative-icon")).toHaveCount(
+    3,
+  );
+  await expect(page.locator(".social-link-arrow .decorative-icon")).toHaveCount(
+    6,
+  );
+  for (const icon of await page.locator(".decorative-icon").all()) {
+    await expect(icon).toHaveAttribute("aria-hidden", "true");
+    await expect(icon).toHaveAttribute("focusable", "false");
+  }
+  await expect(page.locator("body")).not.toContainText(/[✳↗↓]/);
+});
+
 test("content, language links and contact work without JavaScript", async ({
   browser,
 }) => {
