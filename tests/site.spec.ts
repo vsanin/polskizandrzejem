@@ -96,6 +96,21 @@ for (const locale of ["uk", "pl", "ru"]) {
   });
 }
 
+test("terms section headings match the numbered clauses", async ({ page }) => {
+  for (const locale of ["uk", "pl", "ru"]) {
+    await page.goto(`/${locale}/terms/`);
+    const sections = page.locator(".terms-section");
+    for (let index = 0; index < 6; index++) {
+      await expect(sections.nth(index).locator("h2")).toContainText(
+        new RegExp(`^${index + 1}\\.\\s+`),
+      );
+      await expect(sections.nth(index).locator("p").first()).toContainText(
+        `${index + 1}.1.`,
+      );
+    }
+  }
+});
+
 test("search and social metadata matches each localized page", async ({
   page,
   request,
@@ -270,6 +285,37 @@ test("the phone header fits the brand and languages on one row when space allows
   }
 });
 
+test("footer navigation and languages work on home and terms pages", async ({
+  page,
+}) => {
+  for (const locale of ["uk", "pl", "ru"]) {
+    for (const suffix of ["", "terms/"]) {
+      await page.goto(`/${locale}/${suffix}`);
+      const footer = page.locator(".site-footer");
+      await expect(footer.locator(".footer-bottom")).toContainText(
+        "© 2026 Polski z Andrzejem",
+      );
+      for (const section of ["goals", "approach", "team"]) {
+        await expect(
+          footer.locator(`a[href="/${locale}/#${section}"]`),
+        ).toBeVisible();
+      }
+      await expect(
+        footer.locator(`.footer-links a[href="/${locale}/terms/"]`),
+      ).toBeVisible();
+      await expect(
+        footer.locator('a[href="https://t.me/asanin93"]'),
+      ).toBeVisible();
+      await expect(
+        footer.locator(`a[data-language="${locale}"]`),
+      ).toHaveAttribute("aria-current", "page");
+      await footer.locator('a[data-language="pl"]').focus();
+      await page.keyboard.press("Enter");
+      await expect(page).toHaveURL(new RegExp(`/pl/${suffix}$`));
+    }
+  }
+});
+
 test("self-hosted body font loads Latin, Polish and Cyrillic characters", async ({
   page,
 }) => {
@@ -293,11 +339,17 @@ test("self-hosted body font loads Latin, Polish and Cyrillic characters", async 
 });
 
 test("tutor disclosures identify the individual teacher", async ({ page }) => {
-  await page.goto("/uk/");
-  for (const [index, name] of ["Андрій", "Марія", "Івона"].entries()) {
-    await expect(
-      page.locator(".tutor-card summary").nth(index),
-    ).toHaveAccessibleName(`Детальніше про викладача: ${name}`);
+  for (const [locale, label, names] of [
+    ["uk", "Про підхід до навчання", ["Андрій", "Марія", "Івона"]],
+    ["pl", "O podejściu do nauki", ["Andrzej", "Maria", "Iwona"]],
+    ["ru", "О подходе к обучению", ["Андрей", "Мария", "Ивона"]],
+  ] as const) {
+    await page.goto(`/${locale}/`);
+    for (const [index, name] of names.entries()) {
+      const disclosure = page.locator(".tutor-card summary").nth(index);
+      await expect(disclosure).toHaveText(label + "+");
+      await expect(disclosure).toHaveAccessibleName(`${label}: ${name}`);
+    }
   }
 });
 
@@ -347,7 +399,11 @@ test("social links work without JavaScript in every language", async ({
     ["Preply", "https://preply.in/st2EuekN?ts=17935292"],
     ["Facebook", "https://www.facebook.com/share/1ErmVLSEAC/"],
   ] as const;
-  for (const locale of ["uk", "pl", "ru"]) {
+  for (const [locale, newTab] of [
+    ["uk", "Відкривається в новій вкладці"],
+    ["pl", "Otwiera się w nowej karcie"],
+    ["ru", "Открывается в новой вкладке"],
+  ] as const) {
     await page.goto(`/${locale}/`);
     const section = page.locator("#social");
     await expect(section.locator("a")).toHaveCount(links.length);
@@ -358,6 +414,9 @@ test("social links work without JavaScript in every language", async ({
     for (const [name, href] of links) {
       const link = section.getByRole("link", { name: new RegExp(`^${name}`) });
       await expect(link).toHaveAttribute("href", href);
+      await expect(link).toHaveAttribute("target", "_blank");
+      await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+      await expect(link).toHaveAccessibleName(new RegExp(`${newTab}\\)`));
       await link.scrollIntoViewIfNeeded();
       await expect(link).toBeVisible();
       const box = await link.boundingBox();
@@ -390,13 +449,51 @@ test("social platform names and arrows do not overlap at tablet widths", async (
   }
 });
 
-test("decorative arrows and stars use accessible, font-independent icons", async ({
+test("social links open a new tab without navigating away", async ({
+  page,
+  context,
+}) => {
+  await context.route("https://preply.in/**", (route) =>
+    route.fulfill({ status: 200, body: "Preply" }),
+  );
+  await page.goto("/uk/");
+  const [newTab] = await Promise.all([
+    context.waitForEvent("page"),
+    page.getByRole("link", { name: /^Preply/ }).click(),
+  ]);
+  await newTab.waitForLoadState();
+  await expect(newTab).toHaveURL("https://preply.in/st2EuekN?ts=17935292");
+  await expect(page).toHaveURL(/\/uk\/$/);
+  await newTab.close();
+});
+
+test("Maria and Iwona use their updated portraits", async ({ page }) => {
+  await page.goto("/uk/");
+  for (const [tutor, filename] of [
+    ["maria", "maria."],
+    ["iwona", "iwona."],
+  ] as const) {
+    const image = page.locator(`.tutor-${tutor} .tutor-photo img`);
+    await image.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth))
+      .toBeGreaterThan(0);
+    await expect(image).toHaveAttribute(
+      "src",
+      new RegExp(filename.replace(".", "\\.")),
+    );
+  }
+});
+
+test("decorative arrows use accessible, font-independent icons without stars", async ({
   page,
 }) => {
   await page.goto("/uk/");
+  await expect(page.locator(".hero-highlights li")).toHaveCount(3);
   await expect(page.locator(".hero-highlights .decorative-icon")).toHaveCount(
-    3,
+    0,
   );
+  await expect(page.locator(".hero-flower, .contact-graphic")).toHaveCount(0);
   await expect(page.locator(".social-link-arrow .decorative-icon")).toHaveCount(
     6,
   );

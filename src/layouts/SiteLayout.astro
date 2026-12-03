@@ -58,7 +58,7 @@ const structuredData = Astro.site && {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={pageDescription} />
-    <meta name="theme-color" content="#f8f6ef" />
+    <meta name="theme-color" content="#f6f5f0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{pageTitle}</title>
     <meta property="og:type" content="website" />
@@ -132,7 +132,7 @@ const structuredData = Astro.site && {
           <a href={`/${locale}/#team`}>{copy.nav.team}</a>
         </nav>
         <div class="header-actions">
-          <nav class="languages" aria-label={copy.nav.languages}>
+          <div class="languages" role="group" aria-label={copy.nav.languages}>
             {
               locales.map((language) => (
                 <a
@@ -145,7 +145,7 @@ const structuredData = Astro.site && {
                 </a>
               ))
             }
-          </nav>
+          </div>
           <a class="header-contact" href="https://t.me/asanin93"
             >{copy.nav.contact} <DecorativeIcon name="arrow-up-right" /></a
           >
@@ -162,27 +162,32 @@ const structuredData = Astro.site && {
           </a>
           <p>{copy.footer.tagline}</p>
         </div>
-        <div class="footer-links">
+        <nav class="footer-links" aria-label={copy.footer.navigation}>
+          <a href={`/${locale}/#goals`}>{copy.nav.goals}</a>
+          <a href={`/${locale}/#approach`}>{copy.nav.approach}</a>
+          <a href={`/${locale}/#team`}>{copy.nav.team}</a>
           <a href={`/${locale}/terms/`}>{copy.footer.terms}</a>
           <a href="https://t.me/asanin93"
             >Telegram <DecorativeIcon name="arrow-up-right" /></a
           >
-          <span>{copy.footer.rights}</span>
-          <div class="languages">
-            {
-              locales.map((language) => (
-                <a
-                  href={`/${language}/${suffix}`}
-                  data-language={language}
-                  lang={language}
-                  aria-current={language === locale ? "page" : undefined}
-                >
-                  {localeNames[language]}
-                </a>
-              ))
-            }
-          </div>
-        </div>
+        </nav>
+      </div>
+      <div class="container footer-bottom">
+        <p>{copy.footer.rights}<br />© 2026 Polski z Andrzejem</p>
+        <nav class="languages" aria-label={copy.nav.languages}>
+          {
+            locales.map((language) => (
+              <a
+                href={`/${language}/${suffix}`}
+                data-language={language}
+                lang={language}
+                aria-current={language === locale ? "page" : undefined}
+              >
+                {localeNames[language]}
+              </a>
+            ))
+          }
+        </nav>
       </div>
     </footer>
     <script>

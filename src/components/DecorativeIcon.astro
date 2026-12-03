@@ -1,6 +1,6 @@
 ---
 interface Props {
-  name: "arrow-up-right" | "arrow-down" | "star";
+  name: "arrow-up-right" | "arrow-down";
 }
 
 const { name } = Astro.props;
@@ -18,9 +18,7 @@ const { name } = Astro.props;
   focusable="false"
 >
   {
-    name === "star" ? (
-      <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07" />
-    ) : name === "arrow-down" ? (
+    name === "arrow-down" ? (
       <path d="M12 4v16m-6-6 6 6 6-6" />
     ) : (
       <path d="M5 19 19 5M8 5h11v11" />

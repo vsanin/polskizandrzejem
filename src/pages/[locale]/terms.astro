@@ -22,7 +22,9 @@ const copy = content[locale];
       {
         copy.terms.clauses.map((clauses, index) => (
           <section class="terms-section">
-            <h2>{copy.terms.headings[index]}</h2>
+            <h2>
+              {index + 1}. {copy.terms.headings[index]}
+            </h2>
             {clauses.map((clause) => (
               <p>{clause}</p>
             ))}

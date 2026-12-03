@@ -34,16 +34,7 @@ const copy = content[locale];
             >
           </div>
           <ul class="hero-highlights">
-            {
-              copy.hero.highlights.map((highlight) => (
-                <li>
-                  <span>
-                    <DecorativeIcon name="star" />
-                  </span>
-                  {highlight}
-                </li>
-              ))
-            }
+            {copy.hero.highlights.map((highlight) => <li>{highlight}</li>)}
           </ul>
         </div>
         <div class="hero-art">
@@ -68,7 +59,6 @@ const copy = content[locale];
               >{copy.hero.captionRole}</small
             >
           </div>
-          <span class="hero-flower"><DecorativeIcon name="star" /></span>
         </div>
       </div>
     </section>
@@ -88,12 +78,7 @@ const copy = content[locale];
             copy.goals.items.map((item) => (
               <article class="goal-card">
                 <>
-                  <span class="goal-number">
-                    {item.number}
-                    <span>
-                      <DecorativeIcon name="star" />
-                    </span>
-                  </span>
+                  <span class="goal-number">{item.number}</span>
                   <h3>{item.title}</h3>
                   <p>{item.text}</p>
                 </>
@@ -130,9 +115,6 @@ const copy = content[locale];
                       <p>{item.text}</p>
                     </>
                   </div>
-                  <span class="approach-symbol">
-                    <DecorativeIcon name="star" />
-                  </span>
                 </>
               </article>
             ))
@@ -216,13 +198,18 @@ const copy = content[locale];
             </p>
             <h2 id="social-title">{copy.social.title}</h2>
           </div>
-          <p>{copy.social.intro}</p>
+          <p>{copy.social.intro} {copy.social.newTab}.</p>
         </div>
         <ul class="social-grid">
           {
             socialLinks.map(({ name, handle, href, iconPath }) => (
               <li>
-                <a class="social-link" href={href}>
+                <a
+                  class="social-link"
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <span class="social-link-icon" aria-hidden="true">
                     {iconPath ? (
                       <svg viewBox="0 0 24 24" focusable="false">
@@ -239,6 +226,7 @@ const copy = content[locale];
                   <span class="social-link-arrow">
                     <DecorativeIcon name="arrow-up-right" />
                   </span>
+                  <span class="visually-hidden">({copy.social.newTab})</span>
                 </a>
               </li>
             ))
@@ -307,9 +295,6 @@ const copy = content[locale];
           </p><a class="button button-light" href="https://t.me/asanin93"
             >{copy.contact.cta}<DecorativeIcon name="arrow-up-right" /></a
           ><p class="handle">@asanin93</p>
-        </div>
-        <div class="contact-graphic" aria-hidden="true">
-          <span><DecorativeIcon name="star" /></span><p>DO ZOBACZENIA!</p>
         </div>
       </div>
     </section>

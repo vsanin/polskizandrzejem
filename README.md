@@ -40,6 +40,6 @@ Deploy `dist/` at the root of that origin on a static host configured to serve d
 
 ## Content
 
-Translations and lesson rules are in `src/i18n/content.ts`; tutor images are mapped in `src/data/tutors.ts`. Iwona's lossless cropped portrait in `src/assets/` is derived from her original photo to avoid sending areas outside the displayed frame. The original photographs and source ODT document remain unchanged in the project root.
+Translations and lesson rules are in `src/i18n/content.ts`; tutor images are mapped in `src/data/tutors.ts`. Maria's and Iwona's current portraits are in `src/assets/`, and Astro generates optimized images for the site. The original photographs and source ODT document remain unchanged in the project root.
 
 The published lesson terms reproduce the supplied document, including its refund and acceptance clauses. The owner should review the terms and Ukrainian translation with appropriate legal counsel before public launch; inclusion does not imply legal validation.

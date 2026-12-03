@@ -53,7 +53,7 @@ type Content = {
     more: string;
     tutors: Record<TutorId, Tutor>;
   };
-  social: { eyebrow: string; title: string; intro: string };
+  social: { eyebrow: string; title: string; intro: string; newTab: string };
   start: { eyebrow: string; title: string; steps: string[] };
   faq: {
     eyebrow: string;
@@ -63,7 +63,12 @@ type Content = {
     termsLink: string;
   };
   contact: { eyebrow: string; title: string; text: string; cta: string };
-  footer: { tagline: string; terms: string; rights: string };
+  footer: {
+    tagline: string;
+    navigation: string;
+    terms: string;
+    rights: string;
+  };
   terms: {
     title: string;
     intro: string;
@@ -92,7 +97,7 @@ export const content: Record<Locale, Content> = {
       title: "Польська, якою ви",
       accent: "заговорите.",
       description:
-        "Допоможемо вам заговорити польською та підготуватися до іспитів. Навчайтеся у власному темпі разом із нашою командою.",
+        "Я Андрій, викладач польської та засновник команди. Разом ми допомагаємо почати з нуля, розговоритися й підготуватися до іспитів.",
       cta: "Написати Андрію в Telegram",
       secondary: "Знайомтеся з командою",
       caption: "Андрій",
@@ -101,9 +106,9 @@ export const content: Record<Locale, Content> = {
     },
     goals: {
       eyebrow: "Ваш шлях у польській",
-      title: "Мета у кожного своя.",
+      title: "Для чого вам польська?",
       intro:
-        "Ми допоможемо знайти підхід, який відповідає вашому рівню та потребам.",
+        "Для розмов, роботи чи іспиту? Розкажіть нам про свою мету — і почнемо з того, що важливо саме вам.",
       items: [
         {
           number: "01",
@@ -130,7 +135,7 @@ export const content: Record<Locale, Content> = {
     approach: {
       eyebrow: "Як ми навчаємо",
       title: "Менше зубріння.\nБільше розуміння.",
-      text: "Мова — це не лише правила. Це можливість спілкуватися, почуватися впевненіше та відкривати нові можливості.",
+      text: "Граматика потрібна не для того, щоб завчити правило, а щоб скористатися ним у розмові. Тому на заняттях ми пояснюємо, розбираємо приклади й практикуємося.",
       items: [
         {
           title: "Зрозуміла система",
@@ -151,14 +156,14 @@ export const content: Record<Locale, Content> = {
       eyebrow: "Люди поруч",
       title: "Познайомтеся з командою.",
       intro:
-        "Три викладачі, різні сильні сторони та спільна мета — допомогти вам говорити польською впевнено.",
-      more: "Детальніше про викладача",
+        "У кожного з нас свій досвід і своя сильна сторона. Познайомтеся з нами та оберіть, що вам ближче.",
+      more: "Про підхід до навчання",
       tutors: {
         andrzej: {
           name: "Андрій",
           role: "Засновник · викладач польської",
           summary:
-            "Від перших кроків до просунутого рівня та підготовки до іспитів.",
+            "Я пояснюю граматику, допомагаю заговорити та готую до іспитів B1–C1 і TELC.",
           specialties: ["Від нуля до C1", "Іспити B1–C1", "TELC"],
           details: [
             "Я допомагаю учням опанувати польську з нуля до просунутих рівнів, а також готую до державних іспитів B1, B2, C1 та до іспиту TELC.",
@@ -170,7 +175,8 @@ export const content: Record<Locale, Content> = {
         maria: {
           name: "Марія",
           role: "Викладачка польської",
-          summary: "Дбайливе навчання від нуля до рівня B1+.",
+          summary:
+            "Я допоможу розібратися з основами й поступово дійти до рівня B1+.",
           specialties: ["Від нуля до B1+", "Граматика", "Розмовна практика"],
           details: [
             "Я допомагаю учням почати вивчення польської з нуля та поступово досягти рівня B1+. На заняттях ми працюємо над граматикою, словниковим запасом, розумінням мовлення та розмовними навичками.",
@@ -183,7 +189,7 @@ export const content: Record<Locale, Content> = {
           name: "Івона",
           role: "Носійка польської мови",
           summary:
-            "Живе спілкування, природна вимова та впевненість у розмові.",
+            "Я допоможу вам практикувати розмову, вимову та природне звучання польської.",
           specialties: ["Носійка мови", "Розмова", "Вимова"],
           details: [
             "Я носійка польської мови та допомагаю учням розвивати розмовні навички, покращувати вимову та працювати над польським акцентом.",
@@ -198,6 +204,7 @@ export const content: Record<Locale, Content> = {
       eyebrow: "Залишаймося на зв’язку",
       title: "Знайдіть нас онлайн.",
       intro: "Знайдіть нас у соцмережах або перегляньте сторінку на Preply.",
+      newTab: "Відкривається в новій вкладці",
     },
     start: {
       eyebrow: "Усе починається з розмови",
@@ -244,6 +251,7 @@ export const content: Record<Locale, Content> = {
     },
     footer: {
       tagline: "Польська мова з розумінням та підтримкою.",
+      navigation: "Навігація внизу сторінки",
       terms: "Правила співпраці",
       rights: "Навчайтеся у своєму темпі.",
     },
@@ -252,12 +260,12 @@ export const content: Record<Locale, Content> = {
       intro: "Умови оплати, перенесення та організації занять.",
       back: "На головну",
       headings: [
-        "Оплата та повернення",
+        "Оплата занять",
         "Перенесення та скасування",
-        "Час занять і запізнення",
-        "Обов’язки та матеріали",
+        "Запізнення та відсутність на занятті",
+        "Організація занять",
         "Зміна розкладу",
-        "Прийняття правил",
+        "Прикінцеві положення",
       ],
       clauses: [
         [
@@ -312,7 +320,7 @@ export const content: Record<Locale, Content> = {
       title: "Mów po polsku",
       accent: "swobodniej.",
       description:
-        "Pomożemy Ci zacząć mówić po polsku i przygotować się do egzaminu. Ucz się we własnym tempie z naszym zespołem.",
+        "Jestem Andrzej, lektor polskiego i założyciel zespołu. Pomagamy zacząć od podstaw, ćwiczyć rozmowę i przygotować się do egzaminu.",
       cta: "Napisz do Andrzeja na Telegramie",
       secondary: "Poznaj nasz zespół",
       caption: "Andrzej",
@@ -321,9 +329,9 @@ export const content: Record<Locale, Content> = {
     },
     goals: {
       eyebrow: "Twoja droga do polskiego",
-      title: "Każdy ma swój cel.",
+      title: "Po co Ci polski?",
       intro:
-        "Pomożemy Ci znaleźć podejście dopasowane do Twojego poziomu i potrzeb.",
+        "Do rozmów, pracy czy egzaminu? Opowiedz nam o swoim celu, a zaczniemy od tego, co jest dla Ciebie ważne.",
       items: [
         {
           number: "01",
@@ -350,7 +358,7 @@ export const content: Record<Locale, Content> = {
     approach: {
       eyebrow: "Jak uczymy",
       title: "Mniej wkuwania.\nWięcej rozumienia.",
-      text: "Język to coś więcej niż zasady. Pomaga rozmawiać z innymi, czuć się pewniej i korzystać z nowych możliwości.",
+      text: "Gramatyki uczymy się nie po to, by zapamiętać regułę, lecz by użyć jej w rozmowie. Dlatego na zajęciach wyjaśniamy, omawiamy przykłady i ćwiczymy.",
       items: [
         {
           title: "Jasny plan",
@@ -372,14 +380,14 @@ export const content: Record<Locale, Content> = {
       eyebrow: "Ludzie, którzy Ci towarzyszą",
       title: "Poznaj nasz zespół.",
       intro:
-        "Troje nauczycieli, różne mocne strony i jeden wspólny cel — pomóc Ci mówić pewniej po polsku.",
-      more: "Więcej o nauczycielu",
+        "Każde z nas ma inne doświadczenie i mocne strony. Poznaj nas i sprawdź, czego możesz się z nami nauczyć.",
+      more: "O podejściu do nauki",
       tutors: {
         andrzej: {
           name: "Andrzej",
           role: "Założyciel · lektor języka polskiego",
           summary:
-            "Od pierwszych kroków po poziom zaawansowany i przygotowanie do egzaminów.",
+            "Wyjaśniam gramatykę, pomagam zacząć mówić i przygotowuję do egzaminów B1–C1 i TELC.",
           specialties: ["Od podstaw do C1", "Egzaminy B1–C1", "TELC"],
           details: [
             "Pomagam uczniom opanować język polski od podstaw do poziomów zaawansowanych oraz przygotowuję do egzaminów państwowych B1, B2, C1 i do egzaminu TELC.",
@@ -391,7 +399,8 @@ export const content: Record<Locale, Content> = {
         maria: {
           name: "Maria",
           role: "Lektorka języka polskiego",
-          summary: "Nauka od podstaw do poziomu B1+ w przyjaznej atmosferze.",
+          summary:
+            "Pomogę Ci zrozumieć podstawy i stopniowo dojść do poziomu B1+.",
           specialties: ["Od podstaw do B1+", "Gramatyka", "Konwersacje"],
           details: [
             "Pomagam uczniom rozpocząć naukę polskiego od zera i stopniowo osiągnąć poziom B1+. Na zajęciach pracujemy nad gramatyką, słownictwem, rozumieniem ze słuchu i mówieniem.",
@@ -403,7 +412,8 @@ export const content: Record<Locale, Content> = {
         iwona: {
           name: "Iwona",
           role: "Native speakerka języka polskiego",
-          summary: "Żywa rozmowa, naturalna wymowa i pewność w mówieniu.",
+          summary:
+            "Pomogę Ci ćwiczyć rozmowę, wymowę i naturalne brzmienie polskiego.",
           specialties: ["Native speakerka", "Konwersacje", "Wymowa"],
           details: [
             "Jestem native speakerką języka polskiego i pomagam uczniom rozwijać umiejętność rozmowy, poprawiać wymowę i pracować nad polskim akcentem.",
@@ -419,6 +429,7 @@ export const content: Record<Locale, Content> = {
       title: "Znajdź nas online.",
       intro:
         "Znajdź nas w mediach społecznościowych lub odwiedź naszą stronę na Preply.",
+      newTab: "Otwiera się w nowej karcie",
     },
     start: {
       eyebrow: "Wszystko zaczyna się od rozmowy",
@@ -465,6 +476,7 @@ export const content: Record<Locale, Content> = {
     },
     footer: {
       tagline: "Polski ze zrozumieniem i wsparciem.",
+      navigation: "Nawigacja w stopce",
       terms: "Regulamin współpracy",
       rights: "Ucz się we własnym tempie.",
     },
@@ -473,12 +485,12 @@ export const content: Record<Locale, Content> = {
       intro: "Zasady płatności, przekładania i organizacji zajęć.",
       back: "Na stronę główną",
       headings: [
-        "Płatności i zwroty",
+        "Płatność za zajęcia",
         "Przekładanie i odwoływanie zajęć",
-        "Czas zajęć i spóźnienia",
-        "Obowiązki i materiały",
+        "Spóźnienie i nieobecność na zajęciach",
+        "Organizacja zajęć",
         "Zmiana harmonogramu",
-        "Akceptacja regulaminu",
+        "Postanowienia końcowe",
       ],
       clauses: [
         [
@@ -533,7 +545,7 @@ export const content: Record<Locale, Content> = {
       title: "Польский, на котором вы",
       accent: "заговорите.",
       description:
-        "Поможем вам заговорить по-польски и подготовиться к экзамену. Учитесь в своём темпе вместе с нашей командой.",
+        "Я Андрей, преподаватель польского и основатель команды. Вместе мы помогаем начать с нуля, разговориться и подготовиться к экзаменам.",
       cta: "Написать Андрею в Telegram",
       secondary: "Познакомиться с командой",
       caption: "Андрей",
@@ -542,9 +554,9 @@ export const content: Record<Locale, Content> = {
     },
     goals: {
       eyebrow: "Ваш путь в польском",
-      title: "У каждого своя цель.",
+      title: "Для чего вам польский?",
       intro:
-        "Мы поможем найти подход, который соответствует вашему уровню и потребностям.",
+        "Для общения, работы или экзамена? Расскажите нам о своей цели — и начнём с того, что важно именно вам.",
       items: [
         {
           number: "01",
@@ -571,7 +583,7 @@ export const content: Record<Locale, Content> = {
     approach: {
       eyebrow: "Как мы учим",
       title: "Меньше зубрёжки.\nБольше понимания.",
-      text: "Язык — это не только правила. Он помогает общаться, чувствовать себя увереннее и открывать новые возможности.",
+      text: "Грамматика нужна не для того, чтобы заучить правило, а чтобы использовать его в разговоре. Поэтому на занятиях мы объясняем, разбираем примеры и практикуемся.",
       items: [
         {
           title: "Понятная система",
@@ -592,14 +604,14 @@ export const content: Record<Locale, Content> = {
       eyebrow: "Люди рядом",
       title: "Познакомьтесь с командой.",
       intro:
-        "Три преподавателя, разные сильные стороны и одна общая цель — помочь вам уверенно говорить по-польски.",
-      more: "Подробнее о преподавателе",
+        "У каждого из нас свой опыт и свои сильные стороны. Познакомьтесь с нами и выберите то, что ближе вам.",
+      more: "О подходе к обучению",
       tutors: {
         andrzej: {
           name: "Андрей",
           role: "Основатель · преподаватель польского",
           summary:
-            "От первых шагов до продвинутого уровня и подготовки к экзаменам.",
+            "Я объясняю грамматику, помогаю заговорить и готовлю к экзаменам B1–C1 и TELC.",
           specialties: ["С нуля до C1", "Экзамены B1–C1", "TELC"],
           details: [
             "Я помогаю ученикам освоить польский язык с нуля до продвинутых уровней, а также готовлю к государственным экзаменам B1, B2, C1 и к экзамену TELC.",
@@ -611,7 +623,8 @@ export const content: Record<Locale, Content> = {
         maria: {
           name: "Мария",
           role: "Преподаватель польского",
-          summary: "Бережное обучение с нуля до уровня B1+.",
+          summary:
+            "Я помогу разобраться в основах и постепенно дойти до уровня B1+.",
           specialties: ["С нуля до B1+", "Грамматика", "Разговорная практика"],
           details: [
             "Я помогаю ученикам начать изучение польского с нуля и постепенно достичь уровня B1+. На занятиях мы работаем над грамматикой, словарным запасом, пониманием речи и разговорными навыками.",
@@ -624,7 +637,7 @@ export const content: Record<Locale, Content> = {
           name: "Ивона",
           role: "Носитель польского языка",
           summary:
-            "Живое общение, естественное произношение и уверенность в разговоре.",
+            "Я помогу вам практиковать разговор, произношение и естественное звучание польского.",
           specialties: ["Носитель языка", "Общение", "Произношение"],
           details: [
             "Я носитель польского языка и помогаю ученикам развивать разговорные навыки, улучшать произношение и работать над польским акцентом.",
@@ -639,6 +652,7 @@ export const content: Record<Locale, Content> = {
       eyebrow: "Остаёмся на связи",
       title: "Найдите нас онлайн.",
       intro: "Найдите нас в соцсетях или посетите страницу на Preply.",
+      newTab: "Открывается в новой вкладке",
     },
     start: {
       eyebrow: "Всё начинается с разговора",
@@ -685,20 +699,21 @@ export const content: Record<Locale, Content> = {
     },
     footer: {
       tagline: "Польский язык с пониманием и поддержкой.",
+      navigation: "Навигация внизу страницы",
       terms: "Правила сотрудничества",
       rights: "Учитесь в своём темпе.",
     },
     terms: {
-      title: "Правила сотрудничества и проведения занятий",
+      title: "Правила сотрудничества и условия проведения занятий",
       intro: "Условия оплаты, переноса и организации занятий.",
       back: "На главную",
       headings: [
-        "Оплата и возврат",
+        "Оплата занятий",
         "Перенос и отмена занятий",
-        "Время занятий и опоздания",
-        "Обязанности и материалы",
+        "Опоздание и отсутствие на занятии",
+        "Организация занятий",
         "Изменение расписания",
-        "Принятие правил",
+        "Заключительные положения",
       ],
       clauses: [
         [
