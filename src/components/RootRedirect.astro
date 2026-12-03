@@ -1,0 +1,19 @@
+<script is:inline>
+  (() => {
+    const supported = ["uk", "pl", "ru"];
+    let selected = null;
+    try {
+      selected = localStorage.getItem("preferred-language");
+    } catch {
+      // Language selection continues without saved preferences when storage is unavailable.
+    }
+    if (!supported.includes(selected)) {
+      selected = (navigator.languages || [navigator.language])
+        .map((language) => language.toLowerCase().split("-")[0])
+        .find((language) => supported.includes(language));
+    }
+    if (selected && selected !== "uk") {
+      location.replace("/" + selected + "/" + location.search + location.hash);
+    }
+  })();
+</script>

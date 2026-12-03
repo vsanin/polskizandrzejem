@@ -1,0 +1,34 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { content } from "../../i18n/content";
+import { locales, type Locale } from "../../i18n/locales";
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale }, props: { locale } }));
+}
+const { locale } = Astro.props as { locale: Locale };
+const copy = content[locale];
+---
+
+<SiteLayout locale={locale} page="terms">
+  <main id="main" class="terms-page">
+    <div class="container terms-container">
+      <a class="back-link" href={`/${locale}/`}>← {copy.terms.back}</a>
+      <p class="eyebrow">
+        <span class="eyebrow-line"></span>POLSKI Z ANDRZEJEM
+      </p>
+      <h1>{copy.terms.title}</h1>
+      <p class="terms-intro">{copy.terms.intro}</p>
+      {
+        copy.terms.clauses.map((clauses, index) => (
+          <section class="terms-section">
+            <h2>{copy.terms.headings[index]}</h2>
+            {clauses.map((clause) => (
+              <p>{clause}</p>
+            ))}
+          </section>
+        ))
+      }
+    </div>
+  </main>
+</SiteLayout>

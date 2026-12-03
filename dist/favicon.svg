@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <circle cx="32" cy="32" r="32" fill="#203d34"/>
+  <text x="15" y="46" fill="#f8fef5" font-family="Georgia,serif" font-size="46" font-weight="bold">p</text>
+  <circle cx="48" cy="44" r="4" fill="#e7aa7a"/>
+</svg>
