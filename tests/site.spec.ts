@@ -70,6 +70,29 @@ test("language selection works when storage is blocked", async ({ page }) => {
   await expect(page).toHaveURL(/\/pl\/$/);
 });
 
+test("Telegram links open in a new tab", async ({ page, context }) => {
+  await context.route("https://t.me/asanin93*", (route) =>
+    route.fulfill({ contentType: "text/html", body: "Telegram" }),
+  );
+  for (const locale of ["uk", "pl", "ru"]) {
+    for (const suffix of ["", "terms/"]) {
+      await page.goto(`/${locale}/${suffix}`);
+      const links = page.locator('a[href^="https://t.me/asanin93"]:visible');
+      expect(await links.count()).toBeGreaterThanOrEqual(2);
+      for (const link of await links.all()) {
+        await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+        const popupPromise = page.waitForEvent("popup");
+        await link.click();
+        const popup = await popupPromise;
+        await popup.waitForLoadState();
+        await expect(popup).toHaveURL(/^https:\/\/t\.me\/asanin93(?:\?|$)/);
+        await expect(page).toHaveURL(new RegExp(`/${locale}/${suffix}$`));
+        await popup.close();
+      }
+    }
+  }
+});
+
 for (const locale of ["uk", "pl", "ru"]) {
   test(`${locale} content, contacts, terms and accessibility`, async ({
     page,
@@ -82,7 +105,10 @@ for (const locale of ["uk", "pl", "ru"]) {
     await page.locator("summary").first().click();
     await expect(page.locator("details").first()).toHaveAttribute("open", "");
     for (const link of await page.locator('a[href*="t.me"]').all()) {
-      await expect(link).toHaveAttribute("href", "https://t.me/asanin93");
+      await expect(link).toHaveAttribute(
+        "href",
+        /^https:\/\/t\.me\/asanin93(?:\?|$)/,
+      );
     }
     const accessibility = await new AxeBuilder({ page }).analyze();
     expect(accessibility.violations).toEqual([]);
@@ -117,7 +143,14 @@ test("search and social metadata matches each localized page", async ({
 }) => {
   const siteUrl = process.env.SITE_URL;
   for (const locale of ["uk", "pl", "ru"]) {
-    for (const suffix of ["", "terms/"]) {
+    for (const suffix of [
+      "",
+      "terms/",
+      "privacy/",
+      "beginners/",
+      "conversation/",
+      "exams/",
+    ]) {
       await page.goto(`/${locale}/${suffix}`);
       const title = await page.title();
       await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
@@ -168,6 +201,31 @@ test("search and social metadata matches each localized page", async ({
   expect(image.headers()["content-type"]).toContain("image/jpeg");
 });
 
+test("brand and browser icons load on home and terms pages", async ({
+  page,
+  request,
+}) => {
+  for (const suffix of ["", "terms/"]) {
+    await page.goto(`/pl/${suffix}`);
+    for (const icon of [
+      ['link[rel="icon"][sizes="32x32"]', "/favicon.png"],
+      ['link[rel="icon"][sizes="192x192"]', "/brand-icon.png"],
+      ['link[rel="apple-touch-icon"]', "/apple-touch-icon.png"],
+    ]) {
+      await expect(page.locator(icon[0])).toHaveAttribute("href", icon[1]);
+      const response = await request.get(icon[1]);
+      expect(response.ok()).toBe(true);
+      expect(response.headers()["content-type"]).toContain("image/png");
+    }
+    const marks = page.locator(".brand-mark");
+    await expect(marks).toHaveCount(2);
+    for (const mark of await marks.all()) {
+      await expect(mark).toHaveAttribute("src", "/brand-icon.png");
+      await expect(mark).toHaveJSProperty("naturalWidth", 192);
+    }
+  }
+});
+
 test("robots and sitemap use only the configured origin", async ({
   page,
   request,
@@ -191,6 +249,10 @@ test("robots and sitemap use only the configured origin", async ({
       ["uk", "pl", "ru"].flatMap((locale) => [
         `${origin}/${locale}/`,
         `${origin}/${locale}/terms/`,
+        `${origin}/${locale}/privacy/`,
+        `${origin}/${locale}/beginners/`,
+        `${origin}/${locale}/conversation/`,
+        `${origin}/${locale}/exams/`,
       ]),
     );
   } else {
@@ -353,6 +415,71 @@ test("tutor disclosures identify the individual teacher", async ({ page }) => {
   }
 });
 
+test("localized pricing follows the team and is reachable from the FAQ without JavaScript", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  for (const [locale, title, names, trial, minimumLevel] of [
+    [
+      "uk",
+      "Формат занять та ціни",
+      ["Андрієм", "Марією", "Івоною"],
+      "Безкоштовне пробне заняття",
+      "рекомендований мінімальний рівень",
+    ],
+    [
+      "pl",
+      "Forma zajęć i cennik",
+      ["Andrzejem", "Marią", "Iwoną"],
+      "Bezpłatna lekcja próbna",
+      "zalecany minimalny poziom",
+    ],
+    [
+      "ru",
+      "Формат занятий и цены",
+      ["Андреем", "Марией", "Ивоной"],
+      "Бесплатное пробное занятие",
+      "рекомендуемый минимальный уровень",
+    ],
+  ] as const) {
+    await page.goto(`/${locale}/`);
+    const pricing = page.locator("#pricing");
+    await expect(pricing.locator("h2")).toHaveText(title);
+    await expect(pricing).not.toContainText(/🇵🇱|😊/);
+    await expect(pricing).toContainText("50");
+    await expect(page.locator("#team + #pricing")).toHaveCount(1);
+    const cards = pricing.locator(".pricing-card");
+    await expect(cards).toHaveCount(3);
+    for (const [index, name] of names.entries()) {
+      const card = cards.nth(index);
+      await expect(card.locator("h3")).toContainText(name);
+      await expect(card).toContainText(index === 1 ? "60 zł" : "75 zł");
+      await expect(card).toContainText(index === 1 ? "500 zł" : "650 zł");
+      const savings = card.locator(".pricing-rates .pricing-savings");
+      await expect(savings).toBeVisible();
+      await expect(savings.locator("strong")).toHaveText("100 zł");
+      await expect(savings.locator("small")).toContainText("10");
+    }
+    await expect(cards.nth(0)).toContainText("C1+");
+    await expect(cards.nth(1)).toContainText(trial);
+    await expect(cards.nth(1)).toContainText("25");
+    await expect(cards.nth(1)).toContainText("B1+");
+    await expect(cards.nth(2)).toContainText(minimumLevel);
+    await expect(cards.nth(2)).toContainText("B1");
+    await expect(
+      pricing.locator('a[href^="https://t.me/asanin93"]'),
+    ).toHaveCount(0);
+    const priceQuestion = page.locator(".faq-item").filter({
+      has: page.locator('a[href="#pricing"]'),
+    });
+    await priceQuestion.locator("summary").click();
+    await priceQuestion.locator("a").click();
+    await expect(page).toHaveURL(new RegExp(`/${locale}/#pricing$`));
+  }
+  await context.close();
+});
+
 test("the founder's name is localized in Ukrainian and Russian", async ({
   page,
 }) => {
@@ -386,10 +513,7 @@ test("social links work without JavaScript in every language", async ({
   });
   const page = await context.newPage();
   const links = [
-    [
-      "Instagram",
-      "https://www.instagram.com/polski_z_andrzejem?bqrl=ajZzZm00aXUwd21w",
-    ],
+    ["Instagram", "https://www.instagram.com/polski_z_andrzejem/"],
     [
       "TikTok",
       "https://www.tiktok.com/@andrzej_jzyk.pols?_r=1&_t=ZN-9BmNun0AxwE",
@@ -397,7 +521,10 @@ test("social links work without JavaScript in every language", async ({
     ["YouTube", "https://www.youtube.com/@polski_z_andrzejem"],
     ["Threads", "https://www.threads.com/@polski_z_andrzejem"],
     ["Preply", "https://preply.in/st2EuekN?ts=17935292"],
-    ["Facebook", "https://www.facebook.com/share/1ErmVLSEAC/"],
+    [
+      "Facebook",
+      "https://www.facebook.com/people/Polski-z-Andrzejem/61596275271496/",
+    ],
   ] as const;
   for (const [locale, newTab] of [
     ["uk", "Відкривається в новій вкладці"],
@@ -459,7 +586,10 @@ test("social links open a new tab without navigating away", async ({
   await page.goto("/uk/");
   const [newTab] = await Promise.all([
     context.waitForEvent("page"),
-    page.getByRole("link", { name: /^Preply/ }).click(),
+    page
+      .locator("#social")
+      .getByRole("link", { name: /^Preply/ })
+      .click(),
   ]);
   await newTab.waitForLoadState();
   await expect(newTab).toHaveURL("https://preply.in/st2EuekN?ts=17935292");
@@ -518,7 +648,7 @@ test("content, language links and contact work without JavaScript", async ({
     .click();
   await expect(page.locator("html")).toHaveAttribute("lang", "pl");
   await expect(
-    page.locator('a[href="https://t.me/asanin93"]').first(),
+    page.locator('a[href^="https://t.me/asanin93"]').first(),
   ).toBeVisible();
   await page.locator("summary").first().click();
   await expect(page.locator("details").first()).toHaveAttribute("open", "");
@@ -537,7 +667,7 @@ test("portraits load when scrolled into view and disclosures work with a keyboar
       )
       .toBeGreaterThan(0);
   }
-  const disclosure = page.locator("summary").first();
+  const disclosure = page.locator(".tutor-card summary").first();
   await disclosure.focus();
   await page.keyboard.press("Enter");
   await expect(page.locator("details").first()).toHaveAttribute("open", "");
@@ -591,7 +721,7 @@ for (const locale of ["uk", "pl", "ru"]) {
     const page = await context.newPage();
     await page.goto(`/${locale}/`);
     await expect(page.locator(".specialties")).toHaveCount(3);
-    await expect(page.locator(".faq-item")).toHaveCount(4);
+    await expect(page.locator(".faq-item")).toHaveCount(7);
     const rescheduling = page.locator(".faq-item").last();
     await rescheduling.locator("summary").focus();
     await page.keyboard.press("Enter");

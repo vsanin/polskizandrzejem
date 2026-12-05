@@ -1,0 +1,57 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { content } from "../../i18n/content";
+import { privacyContent } from "../../i18n/privacy";
+import { locales, type Locale } from "../../i18n/locales";
+import { contactLinks, fallbackContact } from "../../data/contact";
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale }, props: { locale } }));
+}
+const { locale } = Astro.props as { locale: Locale };
+const copy = privacyContent[locale];
+const shared = content[locale];
+---
+
+<SiteLayout locale={locale} page="privacy">
+  <main id="main" class="terms-page privacy-page">
+    <div class="container terms-container">
+      <a class="back-link" href={`/${locale}/`}>← {shared.terms.back}</a>
+      <h1>{copy.title}</h1>
+      <p class="terms-intro">{copy.description}</p>
+      {
+        copy.sections.map((section) => (
+          <section class="terms-section">
+            <h2>{section.title}</h2>
+            {section.paragraphs.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </section>
+        ))
+      }
+      <nav class="privacy-contact" aria-label={shared.nav.contact}>
+        <a
+          href={contactLinks.telegram}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Telegram @asanin93 <span class="visually-hidden"
+            >({shared.social.newTab})</span
+          >
+        </a>
+        <a
+          href={fallbackContact.href}
+          target={fallbackContact.external ? "_blank" : undefined}
+          rel={fallbackContact.external ? "noopener noreferrer" : undefined}
+        >
+          {fallbackContact.label}
+          {
+            fallbackContact.external && (
+              <span class="visually-hidden"> ({shared.social.newTab})</span>
+            )
+          }
+        </a>
+      </nav>
+    </div>
+  </main>
+</SiteLayout>

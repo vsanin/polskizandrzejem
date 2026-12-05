@@ -10,7 +10,7 @@ export const socialLinks = [
   {
     name: "Instagram",
     handle: "@polski_z_andrzejem",
-    href: "https://www.instagram.com/polski_z_andrzejem?bqrl=ajZzZm00aXUwd21w",
+    href: "https://www.instagram.com/polski_z_andrzejem/",
     iconPath: siInstagram.path,
   },
   {
@@ -40,7 +40,7 @@ export const socialLinks = [
   {
     name: "Facebook",
     handle: "facebook.com",
-    href: "https://www.facebook.com/share/1ErmVLSEAC/",
+    href: "https://www.facebook.com/people/Polski-z-Andrzejem/61596275271496/",
     iconPath: siFacebook.path,
   },
 ];

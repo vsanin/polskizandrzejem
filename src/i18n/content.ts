@@ -53,13 +53,34 @@ type Content = {
     more: string;
     tutors: Record<TutorId, Tutor>;
   };
+  pricing: {
+    title: string;
+    intro: string;
+    lessonLabel: string;
+    packageLabel: string;
+    savingsLabel: string;
+    tutors: Record<
+      TutorId,
+      {
+        title: string;
+        trial?: string;
+        description: string;
+        note?: string;
+      }
+    >;
+    closing: string;
+  };
   social: { eyebrow: string; title: string; intro: string; newTab: string };
   start: { eyebrow: string; title: string; steps: string[] };
   faq: {
     eyebrow: string;
     title: string;
     intro: string;
-    items: { question: string; answer: string }[];
+    items: {
+      question: string;
+      answer: string;
+      link?: { href: string; text: string };
+    }[];
     termsLink: string;
   };
   contact: { eyebrow: string; title: string; text: string; cta: string };
@@ -97,7 +118,7 @@ export const content: Record<Locale, Content> = {
       title: "Польська, якою ви",
       accent: "заговорите.",
       description:
-        "Я Андрій, викладач польської та засновник команди. Разом ми допомагаємо почати з нуля, розговоритися й підготуватися до іспитів.",
+        "Я Андрій. Разом із Марією та Івоною допомагаю почати з нуля, розговоритися й підготуватися до іспитів.",
       cta: "Написати Андрію в Telegram",
       secondary: "Знайомтеся з командою",
       caption: "Андрій",
@@ -200,6 +221,34 @@ export const content: Record<Locale, Content> = {
         },
       },
     },
+    pricing: {
+      title: "Формат занять та ціни",
+      intro:
+        "Усі заняття проходять онлайн в індивідуальному форматі. Тривалість одного заняття — 50 хвилин.",
+      lessonLabel: "1 індивідуальне заняття",
+      packageLabel: "Пакет із 10 занять",
+      savingsLabel: "Економія",
+      tutors: {
+        andrzej: {
+          title: "Заняття з Андрієм",
+          description: "Працюю з усіма рівнями — від повного нуля до C1+.",
+        },
+        maria: {
+          title: "Заняття з Марією",
+          trial: "Безкоштовне пробне заняття — 25 хвилин",
+          description:
+            "Марія допоможе вам вивчити польську мову з нуля та поступово досягти рівня B1+.",
+        },
+        iwona: {
+          title: "Розмовна практика з Івоною — носійкою польської мови",
+          description:
+            "Заняття спрямовані на розвиток розмовних навичок, покращення вимови, роботу над акцентом і подолання мовного бар'єра.",
+          note: "Важливо: рекомендований мінімальний рівень для занять з Івоною — B1.",
+        },
+      },
+      closing:
+        "Обирайте зручний для себе формат, а ми допоможемо підібрати викладача відповідно до вашого рівня та цілей!",
+    },
     social: {
       eyebrow: "Залишаймося на зв’язку",
       title: "Знайдіть нас онлайн.",
@@ -232,8 +281,23 @@ export const content: Record<Locale, Content> = {
         },
         {
           question: "Яка вартість занять?",
+          answer: "Доступний розклад можна обговорити з Андрієм у Telegram.",
+          link: { href: "#pricing", text: "Переглянути ціни" },
+        },
+        {
+          question: "У кого можна пройти безкоштовне пробне заняття?",
           answer:
-            "Вартість і доступний розклад можна обговорити з Андрієм у Telegram.",
+            "Марія пропонує безкоштовне пробне заняття тривалістю 25 хвилин. Ця пропозиція стосується лише занять із Марією. Звичайне індивідуальне заняття з будь-яким викладачем триває 50 хвилин.",
+        },
+        {
+          question: "Як узгодити розклад і платформу для занять?",
+          answer:
+            "Напишіть свій рівень, мету та зручні години із часовим поясом. До оплати узгодьте з Андрієм доступного викладача, час, платформу та спосіб оплати, що підходить для вашої країни. Повідомлення саме по собі не бронює заняття.",
+        },
+        {
+          question: "Чи підійде розмовна практика з Івоною початківцям?",
+          answer:
+            "Для занять з Івоною рекомендований рівень від B1. Якщо ви тільки починаєте, обговоріть заняття з Марією або Андрієм: спочатку важливо опанувати основи.",
         },
         {
           question: "Як перенести заняття?",
@@ -320,7 +384,7 @@ export const content: Record<Locale, Content> = {
       title: "Mów po polsku",
       accent: "swobodniej.",
       description:
-        "Jestem Andrzej, lektor polskiego i założyciel zespołu. Pomagamy zacząć od podstaw, ćwiczyć rozmowę i przygotować się do egzaminu.",
+        "Jestem Andrzej. Razem z Marią i Iwoną pomagamy zacząć od podstaw, ćwiczyć rozmowę i przygotować się do egzaminu.",
       cta: "Napisz do Andrzeja na Telegramie",
       secondary: "Poznaj nasz zespół",
       caption: "Andrzej",
@@ -424,6 +488,35 @@ export const content: Record<Locale, Content> = {
         },
       },
     },
+    pricing: {
+      title: "Forma zajęć i cennik",
+      intro:
+        "Wszystkie zajęcia odbywają się online w formie indywidualnej. Czas trwania jednej lekcji to 50 minut.",
+      lessonLabel: "1 lekcja indywidualna",
+      packageLabel: "Pakiet 10 lekcji",
+      savingsLabel: "Oszczędzasz",
+      tutors: {
+        andrzej: {
+          title: "Zajęcia z Andrzejem",
+          description:
+            "Prowadzę zajęcia na wszystkich poziomach zaawansowania — od całkowitych podstaw aż do C1+.",
+        },
+        maria: {
+          title: "Zajęcia z Marią",
+          trial: "Bezpłatna lekcja próbna — 25 minut",
+          description:
+            "Maria pomoże Ci rozpocząć naukę języka polskiego od podstaw i stopniowo osiągnąć poziom B1+.",
+        },
+        iwona: {
+          title: "Konwersacje z Iwoną — native speakerką języka polskiego",
+          description:
+            "Zajęcia koncentrują się wyłącznie na rozwijaniu umiejętności mówienia, poprawie wymowy, pracy nad akcentem oraz przełamywaniu bariery językowej.",
+          note: "Ważne: zalecany minimalny poziom znajomości języka polskiego to B1.",
+        },
+      },
+      closing:
+        "Wybierz odpowiednią formę nauki, a pomożemy Ci dobrać nauczyciela do Twojego poziomu i celów!",
+    },
     social: {
       eyebrow: "Bądźmy w kontakcie",
       title: "Znajdź nas online.",
@@ -457,8 +550,23 @@ export const content: Record<Locale, Content> = {
         },
         {
           question: "Ile kosztują zajęcia?",
+          answer: "Dostępne terminy możesz omówić z Andrzejem na Telegramie.",
+          link: { href: "#pricing", text: "Zobacz cennik" },
+        },
+        {
+          question: "Kto oferuje bezpłatną lekcję próbną?",
           answer:
-            "Cenę i dostępne terminy możesz omówić z Andrzejem na Telegramie.",
+            "Maria oferuje bezpłatną lekcję próbną trwającą 25 minut. Ta propozycja dotyczy wyłącznie zajęć z Marią. Standardowa lekcja indywidualna z każdym nauczycielem trwa 50 minut.",
+        },
+        {
+          question: "Jak ustalić terminy i platformę do zajęć?",
+          answer:
+            "Napisz, jaki masz poziom i cel oraz jakie terminy Ci odpowiadają, podając strefę czasową. Przed płatnością ustal z Andrzejem dostępnego nauczyciela, termin, platformę i sposób płatności obsługiwany w Twoim kraju. Samo zapytanie nie rezerwuje lekcji.",
+        },
+        {
+          question: "Czy konwersacje z Iwoną są dla początkujących?",
+          answer:
+            "Zalecany poziom do zajęć z Iwoną to co najmniej B1. Jeśli zaczynasz od zera, zapytaj o zajęcia z Marią lub Andrzejem, aby najpierw opanować podstawy.",
         },
         {
           question: "Jak przełożyć zajęcia?",
@@ -545,7 +653,7 @@ export const content: Record<Locale, Content> = {
       title: "Польский, на котором вы",
       accent: "заговорите.",
       description:
-        "Я Андрей, преподаватель польского и основатель команды. Вместе мы помогаем начать с нуля, разговориться и подготовиться к экзаменам.",
+        "Я Андрей. Вместе с Марией и Ивоной помогаю начать с нуля, разговориться и подготовиться к экзаменам.",
       cta: "Написать Андрею в Telegram",
       secondary: "Познакомиться с командой",
       caption: "Андрей",
@@ -648,6 +756,34 @@ export const content: Record<Locale, Content> = {
         },
       },
     },
+    pricing: {
+      title: "Формат занятий и цены",
+      intro:
+        "Все занятия проходят онлайн в индивидуальном формате. Продолжительность одного занятия — 50 минут.",
+      lessonLabel: "1 индивидуальное занятие",
+      packageLabel: "Пакет из 10 занятий",
+      savingsLabel: "Выгоднее на",
+      tutors: {
+        andrzej: {
+          title: "Занятия с Андреем",
+          description: "Работаю со всеми уровнями — от полного нуля до C1+.",
+        },
+        maria: {
+          title: "Занятия с Марией",
+          trial: "Бесплатное пробное занятие — 25 минут",
+          description:
+            "Мария поможет вам освоить польский язык с нуля и постепенно достичь уровня B1+.",
+        },
+        iwona: {
+          title: "Разговорная практика с Ивоной — носителем польского языка",
+          description:
+            "Занятия направлены на развитие разговорных навыков, улучшение произношения, работу над акцентом и преодоление языкового барьера.",
+          note: "Важно: рекомендуемый минимальный уровень для занятий с Ивоной — B1.",
+        },
+      },
+      closing:
+        "Выбирайте подходящий формат, а мы поможем подобрать преподавателя с учётом вашего уровня и целей!",
+    },
     social: {
       eyebrow: "Остаёмся на связи",
       title: "Найдите нас онлайн.",
@@ -680,8 +816,23 @@ export const content: Record<Locale, Content> = {
         },
         {
           question: "Сколько стоят занятия?",
+          answer: "Доступное расписание можно обсудить с Андреем в Telegram.",
+          link: { href: "#pricing", text: "Посмотреть цены" },
+        },
+        {
+          question: "У кого можно пройти бесплатное пробное занятие?",
           answer:
-            "Стоимость и доступное расписание можно обсудить с Андреем в Telegram.",
+            "Мария предлагает бесплатное пробное занятие продолжительностью 25 минут. Это предложение относится только к занятиям с Марией. Обычное индивидуальное занятие с любым преподавателем длится 50 минут.",
+        },
+        {
+          question: "Как согласовать расписание и платформу для занятий?",
+          answer:
+            "Напишите свой уровень, цель и удобное время с часовым поясом. До оплаты согласуйте с Андреем доступного преподавателя, время, платформу и способ оплаты, подходящий для вашей страны. Само сообщение ещё не бронирует занятие.",
+        },
+        {
+          question: "Подойдёт ли разговорная практика с Ивоной начинающим?",
+          answer:
+            "Для занятий с Ивоной рекомендован уровень от B1. Если вы только начинаете, обсудите занятия с Марией или Андреем, чтобы сначала освоить основы.",
         },
         {
           question: "Как перенести занятие?",

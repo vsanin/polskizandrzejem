@@ -1,0 +1,39 @@
+---
+import type { Locale } from "../i18n/locales";
+import type { TutorId } from "../data/tutors";
+import type { OfferId } from "../data/offers";
+import { content } from "../i18n/content";
+import { getTelegramLink } from "../data/contact";
+import DecorativeIcon from "./DecorativeIcon.astro";
+
+interface Props {
+  locale: Locale;
+  tutor?: TutorId;
+  offer?: OfferId;
+  label?: string;
+  class?: string;
+  placement: string;
+}
+
+const {
+  locale,
+  tutor,
+  offer,
+  label = content[locale].contact.cta,
+  class: className = "button button-dark",
+  placement,
+} = Astro.props;
+---
+
+<a
+  class={className}
+  href={getTelegramLink(locale, { tutor, offer })}
+  target="_blank"
+  rel="noopener noreferrer"
+  data-contact-placement={placement}
+  data-contact-tutor={tutor}
+  data-contact-offer={offer}
+>
+  {label}<DecorativeIcon name="arrow-up-right" />
+  <span class="visually-hidden">({content[locale].social.newTab})</span>
+</a>

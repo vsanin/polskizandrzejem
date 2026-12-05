@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://polskizandrzejem.com/sitemap.xml

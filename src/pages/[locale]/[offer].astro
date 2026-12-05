@@ -1,0 +1,21 @@
+---
+import Offer from "../../components/Offer.astro";
+import { offerIds, type OfferId } from "../../data/offers";
+import { locales, type Locale } from "../../i18n/locales";
+
+export function getStaticPaths() {
+  return locales.flatMap((locale) =>
+    offerIds.map((offerId) => ({
+      params: { locale, offer: offerId },
+      props: { locale, offerId },
+    })),
+  );
+}
+
+const { locale, offerId } = Astro.props as {
+  locale: Locale;
+  offerId: OfferId;
+};
+---
+
+<Offer locale={locale} offerId={offerId} />

@@ -3,21 +3,35 @@ import { content } from "../i18n/content";
 import { locales, localeNames, type Locale } from "../i18n/locales";
 import RootRedirect from "../components/RootRedirect.astro";
 import DecorativeIcon from "../components/DecorativeIcon.astro";
+import ContactLink from "../components/ContactLink.astro";
+import { journeyContent } from "../i18n/journey";
+import { privacyContent } from "../i18n/privacy";
+import { offers, type OfferId } from "../data/offers";
+import { contactLinks } from "../data/contact";
 import "@fontsource-variable/manrope";
 import "../styles/global.css";
 
 interface Props {
   locale: Locale;
-  page?: "home" | "terms";
+  page?: "home" | "terms" | "privacy" | OfferId;
   isRoot?: boolean;
 }
 
 const { locale, page = "home", isRoot = false } = Astro.props;
 const copy = content[locale];
-const suffix = page === "terms" ? "terms/" : "";
+const journey = journeyContent[locale];
+const suffix = page === "home" ? "" : `${page}/`;
+const pageCopy =
+  page === "home"
+    ? { title: copy.title, description: copy.description }
+    : page === "terms"
+      ? { title: copy.terms.title, description: copy.terms.intro }
+      : page === "privacy"
+        ? privacyContent[locale]
+        : offers[locale][page];
 const pageTitle =
-  page === "terms" ? `${copy.terms.title} | Polski z Andrzejem` : copy.title;
-const pageDescription = page === "terms" ? copy.terms.intro : copy.description;
+  page === "home" ? pageCopy.title : `${pageCopy.title} | Polski z Andrzejem`;
+const pageDescription = pageCopy.description;
 const canonicalPath = `/${locale}/${suffix}`;
 const canonicalUrl = Astro.site
   ? new URL(canonicalPath, Astro.site).href
@@ -38,6 +52,27 @@ const structuredData = Astro.site && {
       "@id": new URL("/#website", Astro.site).href,
       url: Astro.site.href,
       name: "Polski z Andrzejem",
+      publisher: { "@id": new URL("/#organization", Astro.site).href },
+    },
+    {
+      "@type": "Organization",
+      "@id": new URL("/#organization", Astro.site).href,
+      url: Astro.site.href,
+      name: "Polski z Andrzejem",
+      founder: { "@id": new URL("/#andrzej", Astro.site).href },
+      sameAs: [
+        contactLinks.instagram,
+        "https://www.youtube.com/@polski_z_andrzejem",
+        "https://www.threads.com/@polski_z_andrzejem",
+        "https://www.facebook.com/people/Polski-z-Andrzejem/61596275271496/",
+      ],
+    },
+    {
+      "@type": "Person",
+      "@id": new URL("/#andrzej", Astro.site).href,
+      name: copy.team.tutors.andrzej.name,
+      description: copy.team.tutors.andrzej.summary,
+      sameAs: [contactLinks.preply],
     },
     {
       "@type": "WebPage",
@@ -59,7 +94,9 @@ const structuredData = Astro.site && {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={pageDescription} />
     <meta name="theme-color" content="#f6f5f0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/brand-icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <title>{pageTitle}</title>
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Polski z Andrzejem" />
@@ -123,16 +160,22 @@ const structuredData = Astro.site && {
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href={`/${locale}/`}>
-          <span class="brand-mark" aria-hidden="true">p<span>.</span></span>
+          <img
+            class="brand-mark"
+            src="/brand-icon.png"
+            alt=""
+            width="41"
+            height="41"
+          />
           <span>polski <small>z Andrzejem</small></span>
         </a>
         <nav class="main-nav" aria-label={copy.nav.main}>
-          <a href={`/${locale}/#goals`}>{copy.nav.goals}</a>
-          <a href={`/${locale}/#approach`}>{copy.nav.approach}</a>
           <a href={`/${locale}/#team`}>{copy.nav.team}</a>
+          <a href={`/${locale}/#pricing`}>{journey.prices}</a>
+          <a href={`/${locale}/#faq`}>{journey.faq}</a>
         </nav>
         <div class="header-actions">
-          <div class="languages" role="group" aria-label={copy.nav.languages}>
+          <nav class="languages" aria-label={copy.nav.languages}>
             {
               locales.map((language) => (
                 <a
@@ -145,19 +188,35 @@ const structuredData = Astro.site && {
                 </a>
               ))
             }
-          </div>
-          <a class="header-contact" href="https://t.me/asanin93"
-            >{copy.nav.contact} <DecorativeIcon name="arrow-up-right" /></a
-          >
+          </nav>
+          <ContactLink
+            locale={locale}
+            class="header-contact"
+            label={copy.nav.contact}
+            placement="header"
+          />
         </div>
       </div>
     </header>
     <slot />
+    <aside class="mobile-contact" aria-label={copy.nav.contact}>
+      <ContactLink
+        locale={locale}
+        label={`${copy.nav.contact} · Telegram`}
+        placement="mobile"
+      />
+    </aside>
     <footer class="site-footer">
       <div class="container footer-inner">
         <div>
           <a class="brand footer-brand" href={`/${locale}/`}>
-            <span class="brand-mark" aria-hidden="true">p<span>.</span></span>
+            <img
+              class="brand-mark"
+              src="/brand-icon.png"
+              alt=""
+              width="41"
+              height="41"
+            />
             <span>polski <small>z Andrzejem</small></span>
           </a>
           <p>{copy.footer.tagline}</p>
@@ -166,15 +225,25 @@ const structuredData = Astro.site && {
           <a href={`/${locale}/#goals`}>{copy.nav.goals}</a>
           <a href={`/${locale}/#approach`}>{copy.nav.approach}</a>
           <a href={`/${locale}/#team`}>{copy.nav.team}</a>
+          <a href={`/${locale}/#pricing`}>{journey.prices}</a>
+          <a href={`/${locale}/#faq`}>{journey.faq}</a>
           <a href={`/${locale}/terms/`}>{copy.footer.terms}</a>
-          <a href="https://t.me/asanin93"
-            >Telegram <DecorativeIcon name="arrow-up-right" /></a
+          <a href={`/${locale}/privacy/`}>{journey.privacy}</a>
+          <a
+            href={contactLinks.telegram}
+            target="_blank"
+            rel="noopener noreferrer"
+            >Telegram <DecorativeIcon name="arrow-up-right" />
+            <span class="visually-hidden">({copy.social.newTab})</span></a
           >
         </nav>
       </div>
       <div class="container footer-bottom">
         <p>{copy.footer.rights}<br />© 2026 Polski z Andrzejem</p>
-        <nav class="languages" aria-label={copy.nav.languages}>
+        <nav
+          class="languages"
+          aria-label={`${copy.nav.languages} — ${copy.footer.navigation}`}
+        >
           {
             locales.map((language) => (
               <a
