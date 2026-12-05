@@ -43,6 +43,12 @@ PLAYWRIGHT_PORT=44321 npm test
 
 Run build and browser suites sequentially when sharing the workspace.
 
+### Cloudflare Workers Builds
+
+The root `wrangler.jsonc` explicitly publishes `dist/` as Workers Static Assets. Keep the Cloudflare build command as `npm run build` and the deploy command as `npx wrangler deploy`. Include this configuration in the source revision deployed by Cloudflare. It prevents Wrangler's automatic Astro setup from adding a Cloudflare adapter and moving the generated site into `dist/client/`, which would invalidate the static release layout. No Worker script, KV sessions, or Cloudflare Images binding is needed.
+
+The configuration intentionally has no custom build command: Cloudflare already builds and validates the artifact before deployment. Unknown paths retain 404 behavior rather than falling back to the homepage. Production routes/custom domains and HTTPS redirects remain dashboard-managed; this file does not create or change them.
+
 ## Static hosting release checklist
 
 1. Archive the last known-good `dist/` and its build origin/runtime before replacing it. Upload the complete new `dist/` atomically if supported; serve directory index files at the origin root. Do not mix old HTML and new hashed assets.
